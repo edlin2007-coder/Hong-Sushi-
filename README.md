@@ -53,7 +53,8 @@ without taking down the origin or creating any transaction. `checkstatus.html`
 retains the old entry link's automatic redirect only after a fresh healthy check.
 
 Cloudflare deployment uses `scripts/deploy_edge.py`. It reads credentials from
-`CF_BACKUP_API_TOKEN` and `CF_BACKUP_ZONE_ID`, verifies the exact zone and refuses
+`CF_BACKUP_API_TOKEN` and `CF_BACKUP_ZONE_ID` (with optional `CF_BACKUP_WORKER_TOKEN`
+for separately scoped account-level script access), verifies the exact zone and refuses
 to overwrite existing routes. Supply an absolute `--journal` path in a private
 directory outside the repository; `--apply` uploads and attaches the worker.
 No DNS, payment, email, account billing or other tenant routes are changed.

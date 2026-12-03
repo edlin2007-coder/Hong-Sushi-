@@ -23,10 +23,11 @@ def main():
     if not args.journal.is_absolute() or not args.journal.parent.is_dir() or args.journal.parent.stat().st_mode & 0o077:
         raise ValueError('Use a private absolute journal path outside source control')
     token=os.environ['CF_BACKUP_API_TOKEN'];zone=os.environ['CF_BACKUP_ZONE_ID']
+    worker_token=os.environ.get('CF_BACKUP_WORKER_TOKEN',token)
     def api(method,path,body=None,content_type='application/json'):
         request=urllib.request.Request('https://api.cloudflare.com/client/v4'+path,method=method,
             data=body if isinstance(body,bytes) else json.dumps(body).encode() if body is not None else None,
-            headers={'Authorization':'Bearer '+token,'Content-Type':content_type})
+            headers={'Authorization':'Bearer '+(worker_token if path.startswith('/accounts/') else token),'Content-Type':content_type})
         try:
             with urllib.request.urlopen(request,timeout=30) as response: result=json.load(response)
         except urllib.error.HTTPError as error:raise RuntimeError('Cloudflare request failed: HTTP '+str(error.code)) from None
