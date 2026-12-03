@@ -1,97 +1,63 @@
-# Hong Sushi introduction and ordering fallback
+# Hong Sushi original website
 
-The home page on **https://hongsushi.ca** gives a short introduction to the
-restaurant, an online menu/ordering link, and contact details. It stays a normal
-home page even when the ordering website is down. There is no duplicated menu,
-product photo collection, order form or payment handling.
+The owner requested restoration of the website as it appeared before the December
+3 redesign. `index.html`, `menu.html`, `contact.html` and `maintenance.html` were
+restored from commit `6279dcf`. The original Weebly layout, copy, four menu sheets,
+fonts, theme scripts and images are retained. Do not regenerate these pages from
+the rejected contact-card or introduction templates.
 
-Following the ordering link opens `checkstatus.html`: a fresh healthy result
-continues to the main menu; an unavailable, invalid or unreachable result opens
-the separate `maintenance.html` error page. That page clearly says online
-ordering is temporarily unavailable, with call, text, retry and back-home links.
-It remains readable until the customer chooses to retry. Legacy `menu.html` uses
-the same ordering check; `contact.html` retains the introduction/contact page.
+Only existing functional fixes are retained:
 
-Customers can call **604-298-3111**, text **236-515-5265**, find the restaurant at
-6636 Hastings Street, or try the main ordering website again. Text links open the
-phone's composer with a suggested template; the customer still sends the message.
-Phone and text orders require staff confirmation. The outage page also cautions
-against duplicating an existing order or payment. Contact links and the ordering
-check page’s direct continue link work without JavaScript. English and
-Traditional Chinese are selectable, and buttons provide visible press feedback.
+- Text links open `sms:+12365155265` instead of dialing the SMS number.
+- Legacy ordering links use the same-site `checkstatus.html` entry.
+- The original status-check screen keeps its appearance, but checks the current
+  website and database through `https://www.hong-sushi.com/__backup/health` rather
+  than the retired store-machine status file. It opens the main website only for
+  a fresh, valid healthy result; failures and timeouts open the original maintenance
+  page. The maintenance page retains the corrected phone and SMS links.
 
-## Sources and publishing
+## Publishing
 
-- `src/page.html` is the shared shell; `src/home.html`, `src/maintenance.html` and
-  `src/checkstatus.html` define the separate views. `assets/backup.css` and
-  `assets/backup.js` are shared, with content hashes in asset URLs to avoid mixing
-  a newly published page with an old cached script.
-- `data/contact.json`: a small public contact card, not a database backup.
-- `scripts/sync_backup.py`: reads only the contact-card endpoint on
-  `https://www.hong-sushi.com/api/storefront-backup.json`. The endpoint uses the
-  website backend's published contact settings. Invalid, cross-tenant, unexpectedly
-  expanded or unavailable responses do not overwrite the last good card.
-- `scripts/build.mjs`: builds `.site/`. Only the five HTML entry paths, CSS, JS,
-  favicon, contact JSON and CNAME are included. Legacy export assets in this
-  repository are not included in the deployed artifact.
-- Root HTML copies are generated using `node scripts/build.mjs --root-copy` to
-  keep the initial branch-based deployment usable during migration.
-- `.github/workflows/backup-pages.yml`: builds and publishes on source changes and
-  approximately every five minutes. GitHub scheduling may be delayed; the last
-  good contact card continues working independently. No repository secrets are
-  needed, and the workflow sends no email, SMS or other customer messages.
+`node scripts/build.mjs` packages the five root HTML pages plus the original
+`files/`, `uploads/` and `gdpr/` directories into `.site/`. It does not rewrite the
+source HTML or download menu data, photos, contact records or customer records.
+Scripts, tests and other development files are excluded from the publication.
 
-The old `server_status.txt` and `Check Server Status` email workflow are historical
-and remain unchanged. They are not consulted by these pages and are not manually
-triggered by this deployment. Existing independent mail alerts are outside this
-change; do not replay or expand them without the owner's specific approval.
+`.github/workflows/backup-pages.yml` publishes source changes to GitHub Pages at
+**https://hongsushi.ca**. The redesign's five-minute refresh schedule and generated
+page sources have been removed so a later run cannot recreate that appearance.
+The original `.github/workflows/uptime.yml` email alert remains unchanged and must
+not be manually triggered without the owner's specific approval.
 
-## Live health and main-domain fallback
+The original site still references its original Weebly CDN styles, scripts and
+map. Those dependencies have not been redesigned or replaced as part of restoring
+its appearance. The original Weebly customer-account bootstrap also requests a
+server API that is absent on static GitHub Pages; this is a legacy limitation, not
+an ordering backend. Customer ordering continues on the main Hong Sushi website.
 
-`edge/worker.mjs` is deployed to **hong-sushi.com/** and **www.hong-sushi.com/** only.
-It uses the existing tenant `/healthz` endpoint (application + database), not the
-retired store-machine IP. `/__backup/health` supplies a fresh public health result
-to the ordering link’s check page with no visitor cookies. Checks run only when
-a customer follows an ordering link, not on the introduction or error page. A
-failed check opens the error page within 4.5 seconds; contact links remain usable.
+## Outage routing
 
-For ordinary HTML GET navigations, origin failures or a 6.5-second origin timeout
-produce a temporary, uncacheable redirect to the independent contact page.
-Orders, payments, callbacks, APIs, account pages, login, carts, checkout and
-non-GET requests are not redirected or retried. Intentional 4xx responses are
-preserved. No request query, customer data or cookie is forwarded to GitHub.
+`edge/worker.mjs` remains deployed only to `hong-sushi.com/*` and
+`www.hong-sushi.com/*`. Ordinary public HTML GET requests with origin outages go
+to `https://hongsushi.ca/maintenance.html`; payment, order, account, API and
+non-GET requests are not redirected or retried. No customer data is forwarded.
+`https://www.hong-sushi.com/__backup/preview` safely exercises the fallback without
+interrupting production or creating an order/payment.
 
-`https://www.hong-sushi.com/__backup/preview` exercises the deployed fallback route
-without taking down the origin or creating any transaction. `checkstatus.html`
-retains the old entry link's automatic redirect only after a fresh healthy check.
+The Worker deployment helper uses `CF_BACKUP_API_TOKEN`, `CF_BACKUP_ZONE_ID` and
+optional `CF_BACKUP_WORKER_TOKEN`. Existing private deployment journals record the
+new route IDs for a targeted rollback. Do not overwrite unrelated routes or DNS.
 
-Cloudflare deployment uses `scripts/deploy_edge.py`. It reads credentials from
-`CF_BACKUP_API_TOKEN` and `CF_BACKUP_ZONE_ID` (with optional `CF_BACKUP_WORKER_TOKEN`
-for separately scoped account-level script access), verifies the exact zone and refuses
-to overwrite existing routes. Supply an absolute `--journal` path in a private
-directory outside the repository; `--apply` uploads and attaches the worker.
-No DNS, payment, email, account billing or other tenant routes are changed.
-
-## Verification and recovery
+## Verification
 
 ```sh
-python3 -m unittest discover -s tests -p 'test_*.py'
+node scripts/build.mjs
 node --test tests/worker.test.mjs
-python3 scripts/sync_backup.py --strict
-node scripts/build.mjs --root-copy
-# With Playwright installed; native phone/SMS navigation is intercepted:
+# Requires Playwright, or PLAYWRIGHT_MODULE pointing to an installed package:
 node tests/browser.cjs
 ```
 
-Deploy checks must verify both domain routes, main-site health, the preview redirect,
-the live contact JSON, both phone numbers, the introduction and the separate
-error page. Browser tests cover iPhone/Android emulation, desktop, narrow layouts,
-both languages, normal ordering, outage routing, retries, back-home navigation,
-offline/slow origins, stale/invalid health and JavaScript-disabled links. They
-do not claim physical SMS delivery or a real store-wide power/network outage.
-
-If the new edge handler causes a regression, remove **only** the two route IDs
-recorded as newly created in its private deployment journal. This restores the
-previous routing while leaving GitHub contact pages available. To revert the page,
-revert its reviewed source commit and rerun only `backup-pages.yml`; do not trigger
-the legacy mail workflow. Keep GitHub Pages' custom domain `hongsushi.ca` and HTTPS.
+Verify the original home/menu/contact appearance, original menu images, mobile
+navigation, correct phone/SMS targets, healthy ordering navigation and failed or
+stale health checks reaching the original maintenance page. Native contact links
+are intercepted in tests; tests do not send messages, place calls or create orders.

@@ -1,28 +1,58 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f9f5ee">
-  <meta name="description" content="Hong Sushi in North Burnaby. Visit us, order online, or contact our team by phone or text.">
-  <title>Online ordering unavailable · Hong Sushi</title>
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/backup.css?v=afb0c22fbe98"><script src="/assets/backup.js?v=7154458bfd46" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Website Maintenance — Hong Sushi</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#ffffff;--accent:#e63946;--muted:#6b7280;--maxw:720px}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.5;background:linear-gradient(180deg,var(--bg),#eef2f7);margin:0;padding:32px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{background:var(--card);max-width:var(--maxw);width:100%;padding:28px;border-radius:12px;box-shadow:0 8px 24px rgba(18,38,63,0.08);border:1px solid rgba(15,23,42,0.04)}
+    h1{margin:0 0 8px;font-size:1.6rem;color:#0f172a}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .info{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+    .chip{padding:10px 14px;border-radius:10px;background:#f8fafc;border:1px solid rgba(15,23,42,0.03);min-width:170px}
+    .chip .label{display:block;font-size:0.75rem;color:var(--muted);margin-bottom:6px}
+    .chip .value{font-weight:600;color:#0f172a}
+    .actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600;text-align:center}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-muted{background:#eef2f6;color:#0f172a;border:1px solid rgba(15,23,42,0.04)}
+    .btn-back{background:#f1f5f9;color:#0f172a;border:1px solid rgba(15,23,42,0.04)}
+    .small{font-size:0.9rem;color:var(--muted);margin-top:12px}
+    footer{margin-top:18px;font-size:0.85rem;color:var(--muted)}
+    @media (max-width:520px){body{padding:18px}.card{padding:18px} .info{flex-direction:column}}
+  </style>
 </head>
-<body data-page="maintenance" data-view="maintenance">
-  <header class="site-header"><a class="brand" href="/" aria-label="Hong Sushi home">Hong<span>Sushi</span><small>NORTH BURNABY</small></a><button id="language" type="button" aria-label="Switch to Chinese">中文</button></header>
-  <main class="content">
-    <p class="eyebrow" data-t="online_ordering">Online ordering</p>
-<h1 data-t="unavailable">Online ordering is temporarily unavailable.</h1>
-<p class="intro" data-t="outage_help">Please call or text us to place your order. Thank you for your patience.</p>
-<a class="button primary order-link" id="online-order" href="/checkstatus.html"><span data-t="retry_online">Try online ordering again</span><span aria-hidden="true">→</span></a>
+<body>
+  <main class="card" role="main" aria-labelledby="maint-title">
+    <h1 id="maint-title">We're doing some website maintenance</h1>
+    <p class="lead">Thanks for your patience — our site is currently undergoing scheduled maintenance. We’re working to bring everything back online as quickly as possible so you can order without interruption.</p>
 
-    <div class="contact-actions">
-      <a class="button secondary call" href="tel:+16042983111"><span data-t="call">Call us</span><small>604-298-3111</small></a>
-      <a class="button secondary sms" href="sms:+12365155265"><span data-t="text">Text an order</span><small>236-515-5265</small></a>
+    <div class="info" aria-hidden="false">
+      <div class="chip" role="group" aria-label="Order by text">
+        <span class="label">Text your order</span>
+        <a class="value" href="sms:+12365155265">📱 236·515·5265</a>
+      </div>
+
+      <div class="chip" role="group" aria-label="Order by phone">
+        <span class="label">Call to place an order</span>
+        <a class="value" href="tel:+16042983111">📞 604·298·3111</a>
+      </div>
     </div>
-    <p class="confirmation" data-t="outage_confirmation">Please wait for our team to confirm your phone or text order. If you already ordered or paid online, check with us before ordering again.</p>
-<a class="back-home" href="/" data-t="back_home">Back to home</a>
+
+    <p class="small">When texting, please include: your name, order items, pickup time, and any special instructions. If you prefer to speak with someone, call the number above.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="tel:+16042983111">Call now</a>
+      <a class="btn btn-muted" href="sms:+12365155265">Text your order</a>
+      <a class="btn btn-back" href="/">Back to Main Page</a>
+    </div>
+
+    <footer>
+      We apologize for the inconvenience — thank you for your understanding. If you have any questions, reply to the text or call the number shown above.
+    </footer>
   </main>
-  <footer><strong>Hong Sushi</strong><p>6636 Hastings Street, Burnaby, BC V5B 1S3</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Hong%20Sushi%206636%20Hastings%20Street%2C%20Burnaby%2C%20BC%20V5B%201S3" target="_blank" rel="noopener noreferrer" data-t="directions">Get directions ↗</a></footer>
-  <script id="contact-data" type="application/json">{"schema":1,"tenant":"hong-sushi","generated_at":"2026-12-02T20:06:52-07:00","store":{"name":"Hong Sushi","address":"6636 Hastings Street, Burnaby, BC V5B 1S3","phone":"+16042983111","sms":"+12365155265","website":"https://www.hong-sushi.com"}}</script>
-</body></html>
+</body>
+</html>

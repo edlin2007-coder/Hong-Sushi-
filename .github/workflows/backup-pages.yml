@@ -1,10 +1,8 @@
-name: Refresh public backup and publish
+name: Publish original website
 on:
   push:
     branches: [main]
     paths-ignore: [server_status.txt]
-  schedule:
-    - cron: '3-58/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,19 +20,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify sync safety
-        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Verify safe outage handling
         run: node --test tests/worker.test.mjs
-      - name: Refresh public contact details; keep last good card on outage
-        run: python3 scripts/sync_backup.py
-      - name: Build independent static pages
+      - name: Package restored original pages
         run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
