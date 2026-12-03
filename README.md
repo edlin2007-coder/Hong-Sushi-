@@ -1,20 +1,23 @@
-# Hong Sushi original website
+# Hong Sushi website
 
-The owner requested restoration of the website as it appeared before the December
-3 redesign. `index.html`, `menu.html`, `contact.html` and `maintenance.html` were
-restored from commit `6279dcf`. The original Weebly layout, copy, four menu sheets,
-fonts, theme scripts and images are retained. Do not regenerate these pages from
-the rejected contact-card or introduction templates.
+This site keeps the original Birdseye layout and sushi photograph restored from
+commit `6279dcf`: Home, Menu, Contact and the separate maintenance screen. The owner
+approved small visual and usability refinements on that foundation, not a new
+contact-card design or a copy of the live product catalogue.
 
-Only existing functional fixes are retained:
+`files/refresh.css` adds scoped typography, spacing and button refinements. The
+existing photograph and four original menu sheets are unchanged. The menu sheets
+are shown in full with accessible links to enlarge them, and an online-menu link.
+The location section has readable contact details, directions and a Google map.
+`files/refresh.js` makes mobile navigation immediate, keyboard-accessible and
+usable independently of the legacy theme's delayed menu handlers. No order or
+payment processing happens on this static website.
 
-- Text links open `sms:+12365155265` instead of dialing the SMS number.
-- Legacy ordering links use the same-site `checkstatus.html` entry.
-- The original status-check screen keeps its appearance, but checks the current
-  website and database through `https://www.hong-sushi.com/__backup/health` rather
-  than the retired store-machine status file. It opens the main website only for
-  a fresh, valid healthy result; failures and timeouts open the original maintenance
-  page. The maintenance page retains the corrected phone and SMS links.
+Text links use `sms:+12365155265`, and calls use `tel:+16042983111`. Ordering links
+use `checkstatus.html`, which checks the current website and database with a
+4.5-second timeout. Only a fresh healthy result opens the main website; failures
+open the maintenance card. Its message says online ordering is temporarily
+unavailable and offers call, text, retry and home links.
 
 ## Publishing
 
@@ -29,9 +32,8 @@ page sources have been removed so a later run cannot recreate that appearance.
 The original `.github/workflows/uptime.yml` email alert remains unchanged and must
 not be manually triggered without the owner's specific approval.
 
-The original site still references its original Weebly CDN styles, scripts and
-map. Those dependencies have not been redesigned or replaced as part of restoring
-its appearance. The original Weebly customer-account bootstrap also requests a
+The original Weebly CDN styles and scripts remain. The map now uses a direct
+Google embed with a persistent address/directions link outside the iframe. The original Weebly customer-account bootstrap also requests a
 server API that is absent on static GitHub Pages; this is a legacy limitation, not
 an ordering backend. Customer ordering continues on the main Hong Sushi website.
 
@@ -57,7 +59,7 @@ node --test tests/worker.test.mjs
 node tests/browser.cjs
 ```
 
-Verify the original home/menu/contact appearance, original menu images, mobile
-navigation, correct phone/SMS targets, healthy ordering navigation and failed or
-stale health checks reaching the original maintenance page. Native contact links
+Verify the familiar home/menu/contact appearance, uncropped original menu images,
+mobile and keyboard navigation, correct phone/SMS targets, healthy ordering and
+failed or stale health checks reaching the maintenance page. Native contact links
 are intercepted in tests; tests do not send messages, place calls or create orders.

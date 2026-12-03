@@ -23,12 +23,17 @@
     .small{font-size:0.9rem;color:var(--muted);margin-top:12px}
     footer{margin-top:18px;font-size:0.85rem;color:var(--muted)}
     @media (max-width:520px){body{padding:18px}.card{padding:18px} .info{flex-direction:column}}
+    .btn{min-height:48px;font-size:15px;box-sizing:border-box;transition:transform .12s,box-shadow .12s;box-shadow:0 2px 0 #0f172a12}
+    .btn:active{transform:translateY(2px);box-shadow:none}
+    a:focus-visible{outline:3px solid #174e83;outline-offset:4px}
+    @media(max-width:520px){.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions .btn:nth-child(n+3){grid-column:1/-1}.btn{display:flex;align-items:center;justify-content:center;padding:12px 10px}}
+    @media(prefers-reduced-motion:reduce){.btn{transition:none}}
   </style>
 </head>
 <body>
   <main class="card" role="main" aria-labelledby="maint-title">
-    <h1 id="maint-title">We're doing some website maintenance</h1>
-    <p class="lead">Thanks for your patience — our site is currently undergoing scheduled maintenance. We’re working to bring everything back online as quickly as possible so you can order without interruption.</p>
+    <h1 id="maint-title">Online ordering is temporarily unavailable</h1>
+    <p class="lead">Please call or text us to place your order. You can try online ordering again in a moment.</p>
 
     <div class="info" aria-hidden="false">
       <div class="chip" role="group" aria-label="Order by text">
@@ -42,16 +47,17 @@
       </div>
     </div>
 
-    <p class="small">When texting, please include: your name, order items, pickup time, and any special instructions. If you prefer to speak with someone, call the number above.</p>
+    <p class="small">When texting, include your name, items and pickup time. Please wait for our team to confirm your order.</p>
 
     <div class="actions">
       <a class="btn btn-primary" href="tel:+16042983111">Call now</a>
-      <a class="btn btn-muted" href="sms:+12365155265">Text your order</a>
-      <a class="btn btn-back" href="/">Back to Main Page</a>
+      <a class="btn btn-muted" href="sms:+12365155265">Text us</a>
+      <a class="btn btn-muted" href="checkstatus.html">Try online ordering again</a>
+      <a class="btn btn-back" href="/">Back to home</a>
     </div>
 
     <footer>
-      We apologize for the inconvenience — thank you for your understanding. If you have any questions, reply to the text or call the number shown above.
+      Already ordered or paid online? Please check with us before placing another order.
     </footer>
   </main>
 </body>
