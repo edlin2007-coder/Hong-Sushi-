@@ -1,65 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>HONG SUSHI - Server Status</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding-top: 100px;
-      background-color: #f9f9f9;
-    }
-
-    .loader {
-      border: 8px solid #f3f3f3;
-      border-top: 8px solid #ff4500;
-      border-radius: 50%;
-      width: 60px;
-      height: 60px;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 20px auto;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  </style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f5ee">
+  <meta name="description" content="Contact Hong Sushi by phone or text when online ordering is unavailable.">
+  <title>Order & contact · Hong Sushi</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/backup.css"><script src="/assets/backup.js" defer></script>
 </head>
-<body>
-  <div class="loader"></div>
-  <h2>Checking Server Status...</h2>
-
-  <script>
-async function updateStatus() {
-  try {
-    const response = await fetch("https://raw.githubusercontent.com/edlin2007-coder/Hong-Sushi-/main/server_status.txt");
-    if (!response.ok) throw new Error("Unable to load server_status.txt");
-
-    const text = (await response.text()).trim().toLowerCase();
-
-    // Hide loader
-    document.querySelector(".loader").style.display = "none";
-
-    // If file contains "up" or "online", assume server is working
-    if (text.includes("up")) {
-      window.location.href = "https://www.hong-sushi.com";
-    } else {
-      window.location.href = "maintenance.html";
-    }
-
-  } catch (err) {
-    document.querySelector(".loader").style.display = "none";
-
-    // If anything fails → treat as offline
-    window.location.href = "maintenance.html";
-    console.error("Error:", err);
-  }
-}
-
-updateStatus();
-  </script>
-</body>
-</html>
+<body data-page="checkstatus">
+  <main class="card">
+    <header><a class="brand" href="/" aria-label="Hong Sushi home">Hong<span>Sushi</span><small>NORTH BURNABY</small></a><button id="language" type="button" aria-label="Switch to Chinese">中文</button></header>
+    <div class="status"><span class="dot"></span><span id="service-state" role="status" data-t="checking">Checking online ordering…</span></div>
+    <h1 id="heading" data-t="heading">We’re here to help.</h1>
+    <p class="intro" id="message" data-t="intro">If online ordering isn’t working, please call or text our team.</p>
+    <div class="contact-actions">
+      <a class="button primary call" href="tel:+16042983111"><span data-t="call">Call the restaurant</span><small>604-298-3111</small></a>
+      <a class="button secondary sms" href="sms:+12365155265"><span data-t="text">Text an order</span><small>236-515-5265</small></a>
+    </div>
+    <p class="confirmation" data-t="confirmation">Please wait for our team to confirm your phone or text order. If you already ordered or paid online, check with us before ordering again.</p>
+    <a class="button retry" id="online-order" href="https://www.hong-sushi.com/menus"><span id="online-label" data-t="retry_online">Try online ordering again</span><span aria-hidden="true">↗</span></a>
+    <footer><strong>Hong Sushi</strong><p>6636 Hastings Street, Burnaby, BC V5B 1S3</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Hong%20Sushi%206636%20Hastings%20Street%2C%20Burnaby%2C%20BC%20V5B%201S3" target="_blank" rel="noopener noreferrer" data-t="directions">Get directions ↗</a></footer>
+    <noscript><p class="confirmation">Phone and text links work without JavaScript. Use the link above to try online ordering.</p></noscript>
+  </main>
+  <script id="contact-data" type="application/json">{"schema":1,"tenant":"hong-sushi","generated_at":"2026-12-02T20:06:52-07:00","store":{"name":"Hong Sushi","address":"6636 Hastings Street, Burnaby, BC V5B 1S3","phone":"+16042983111","sms":"+12365155265","website":"https://www.hong-sushi.com"}}</script>
+</body></html>

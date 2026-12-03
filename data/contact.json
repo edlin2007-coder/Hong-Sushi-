@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tenant": "hong-sushi",
+  "generated_at": "2026-12-02T20:06:52-07:00",
+  "store": {
+    "name": "Hong Sushi",
+    "address": "6636 Hastings Street, Burnaby, BC V5B 1S3",
+    "phone": "+16042983111",
+    "sms": "+12365155265",
+    "website": "https://www.hong-sushi.com"
+  }
+}
