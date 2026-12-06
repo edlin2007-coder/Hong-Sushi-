@@ -1,0 +1,11 @@
+# Preserve the original exported filenames and their JavaScript behaviour.
+/files/theme/plugins.js@1565969634
+  Content-Type: application/javascript; charset=utf-8
+/files/theme/custom.js@1565969634
+  Content-Type: application/javascript; charset=utf-8
+/gdpr/gdprscript.js@buildTime=1748039656&hasRemindMe=true&stealth=false
+  Content-Type: application/javascript; charset=utf-8
+
+# Keep the unbranded deployment URL out of search results.
+https://hongsushi.pages.dev/*
+  X-Robots-Tag: noindex

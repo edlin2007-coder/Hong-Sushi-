@@ -16,5 +16,12 @@ for (const name of [...pages, 'CNAME', 'robots.txt']) {
 for (const name of ['files', 'uploads', 'gdpr']) {
   cpSync(path.join(root, name), path.join(out, name), {recursive: true});
 }
+// Pages otherwise labels the exported .js@timestamp files as octet-stream and
+// blocks them with nosniff. A root 404 also disables its default SPA fallback.
+if (process.argv.includes('--cloudflare')) {
+  for (const name of ['_headers', '404.html']) {
+    copyFileSync(path.join(root, 'hosting/cloudflare', name), path.join(out, name));
+  }
+}
 writeFileSync(path.join(out, '.nojekyll'), '');
-console.log(JSON.stringify({pages: pages.length, originalLayout: true, output: out}));
+console.log(JSON.stringify({pages: pages.length, originalLayout: true, cloudflare: process.argv.includes('--cloudflare'), output: out}));

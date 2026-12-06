@@ -32,6 +32,58 @@ page sources have been removed so a later run cannot recreate that appearance.
 The original `.github/workflows/uptime.yml` email alert remains unchanged and must
 not be manually triggered without the owner's specific approval.
 
+### Cloudflare Pages migration (2026-12-06)
+
+The unchanged static site is also deployed to the **`hongsushi`** Pages project:
+
+- Published Pages URL: `https://hongsushi.pages.dev`
+- Preview: `https://migration-preview.hongsushi.pages.dev`
+- Requested custom domain: `www.hongsushi.ca`, registered with Pages and awaiting
+  the external DNS change. Do not report the custom domain as migrated until its
+  DNS and Pages certificate status have been verified.
+
+The current authoritative DNS is at Netfirms. The smallest cutover is to change
+the **existing `www` CNAME** from `edlin2007-coder.github.io` to
+`hongsushi.pages.dev`, after testing the Pages deployment. Leave the apex
+`hongsushi.ca` GitHub A records and unrelated DNS records alone. The apex and
+existing outage fallback continue to work on GitHub. Moving the apex as well
+requires a Cloudflare DNS zone, a complete DNS inventory and a nameserver change;
+it is not accomplished by the `www` CNAME change.
+
+Rollback: restore the original `www` CNAME above and verify GitHub's existing
+HTTPS/custom-domain configuration. Do not delete the GitHub site or its CNAME.
+Pre-migration source, DNS and GitHub Pages snapshots and validation reports are
+kept outside the repository in the private deployment journal.
+
+Pages is a static-only Direct Upload project: no Functions, database, R2 bucket,
+paid Workers upgrade or POS deployment is involved. Build with
+`node scripts/build.mjs --cloudflare`. This includes the hosting-only `_headers`
+and `404.html` files from `hosting/cloudflare/`. The headers preserve the MIME
+types of the three original `.js@timestamp` scripts; the 404 prevents Pages from
+treating missing URLs as an SPA home page. The five original pages, image files,
+styles and scripts are copied unchanged. Pages canonicalizes `.html` paths to
+extensionless URLs automatically; existing `.html` links still resolve.
+
+Use a Pages Edit API token for the correct Cloudflare account in environment
+variables `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; never add a token to
+source control or command arguments. Wrangler 4.171.0 was used for this release:
+
+```sh
+node scripts/build.mjs --cloudflare
+node --test tests/worker.test.mjs
+npx --yes wrangler@4.171.0 pages deploy .site --project-name hongsushi --branch migration-preview
+BACKUP_TEST_ORIGIN=https://migration-preview.hongsushi.pages.dev node tests/browser.cjs
+# After preview validation, publish the same artifact:
+npx --yes wrangler@4.171.0 pages deploy .site --project-name hongsushi --branch main
+BACKUP_TEST_ORIGIN=https://hongsushi.pages.dev node tests/browser.cjs
+```
+
+The existing GitHub Action still maintains the GitHub fallback. Pages deployment
+is currently explicit, using the sequence above; a GitHub push alone does not
+update the Direct Upload project. Automated Pages publishing should use a
+dedicated Pages-only secret, not the host's broader Cloudflare administration
+token. Do not modify or trigger the independent uptime email workflow.
+
 The original Weebly CDN styles and scripts remain. The map now uses a direct
 Google embed with a persistent address/directions link outside the iframe. The original Weebly customer-account bootstrap also requests a
 server API that is absent on static GitHub Pages; this is a legacy limitation, not
@@ -57,6 +109,8 @@ node scripts/build.mjs
 node --test tests/worker.test.mjs
 # Requires Playwright, or PLAYWRIGHT_MODULE pointing to an installed package:
 node tests/browser.cjs
+# Test real hosted files instead of local fixtures:
+BACKUP_TEST_ORIGIN=https://migration-preview.hongsushi.pages.dev node tests/browser.cjs
 ```
 
 Verify the familiar home/menu/contact appearance, uncropped original menu images,
